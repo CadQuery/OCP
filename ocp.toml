@@ -1822,6 +1822,7 @@ py::implicitly_convertible<std::string, TCollection_AsciiString>();"""
 
         include_header_pre = """struct __GLXFBConfigRec {};
 struct Aspect_XVisualInfo {};
+struct Aspect_XDisplay {};
 #include <WNT_HIDSpaceMouse.hxx>
 """
         exclude_methods = ["Aspect_NeutralWindow::NativeFBConfig","Aspect_Window::NativeFBConfig","Aspect_NeutralWindow::SetNativeHandles","Aspect_DisplayConnection::GetDisplay","Aspect_DisplayConnection::Init"]
