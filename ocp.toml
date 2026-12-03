@@ -1421,7 +1421,7 @@ class Adaptor3d_Surface;
 
 [Windows]
     modules = ["WNT"]
-    exclude_classes = ["Handle_*"]
+    exclude_classes = ["Handle_*","Aspect_DisplayConnection"]
     symbols = "symbols_mangled_win.dat"
 
 [FreeBSD]
@@ -1487,7 +1487,7 @@ class Adaptor3d_Surface;
 #include <gp_XY.hxx>"""
         include_header_pre = """const size_t DefaultBlockSize = 24600;
 const size_t THE_DEFAULT_BLOCK_SIZE = DefaultBlockSize;"""
-        exclude_classes = ["NCollection","NCollection_ListNode"]
+        exclude_classes = ["NCollection","NCollection_ListNode", "NCollection_IncAllocator::IBlock"]
         exclude_class_template_methods = [".*::begin", ".*::end", ".*::cbegin", ".*::cend"]
 
         include_body_template_post="""
@@ -1576,7 +1576,7 @@ py::implicitly_convertible<std::string, TCollection_AsciiString>();"""
 
         [Modules.TCollection.Classes.TCollection_ExtendedString]
 
-            exclude_constructors = ["string_view"]
+            exclude_constructors = ["TCollection_ExtendedString(const std::u16string_view &)"]
 
         [[Modules.TCollection.Classes.TCollection_HAsciiString.additional_constructors]]
 
@@ -1833,6 +1833,7 @@ struct Aspect_XVisualInfo {};
 
     [Modules.SelectMgr]
 
+        exclude_classes = ["SelectMgr_BVHThreadPool::Sentry"]
         exclude_typedefs = ["SelectMgr_IndexedMapOfOwner","SelectMgr_MapOfObjectSensitives","SelectMgr_FrustumCache","SelectMgr_IndexedMapOfHSensitive"]
 
     [Modules.OpenGl]
@@ -1904,6 +1905,7 @@ struct NSOpenGLContext {};"""
     [Modules.Graphic3d]
 
         include_header_pre = """#include <Media_PlayerContext.hxx>
+#include <Aspect_DisplayConnection.hxx>
 struct NSOpenGLContext {};"""
         exclude_typedefs = ["Graphic3d_IndexedMapOfView","Graphic3d_IndexedMapOfAddress","Graphic3d_MapOfStructure","Graphic3d_NMapOfTransient","Graphic3d_MapOfObject","Graphic3d_Vec4u","Graphic3d_Vec2u","Graphic3d_Vec3u","Graphic3d_Vec3d","Graphic3d_MapOfAspectsToAspects",
             "Graphic3d_BndBox4d","Graphic3d_BndBox3d","Graphic3d_BndBox4f", "Graphic3d_IndexedMapOfStructure", "Graphic3d_ArrayOfIndexedMapOfStructure"]
@@ -2071,6 +2073,13 @@ struct NSOpenGLContext {};"""
         exclude_methods = ["BRepBlend_AppSurface::TolReached"]
 
     [Modules.StdPersistent]
+
+        exclude_classes = [
+          "StdPersistent_TopLoc::Datum3D",
+          "StdPersistent_PPrsStd::AISPresentation_1",
+          "StdPersistent_PPrsStd::AISPresentation",
+          "StdPersistent_Naming::NamedShape"
+        ]
 
         include_header_pre = """using ItemLocation = StdPersistent_TopLoc::ItemLocation;
 using Datum3D = StdPersistent_TopLoc::Datum3D;"""
@@ -2295,11 +2304,13 @@ using std::char_traits;
 
     [Modules.Message]
 
-        exclude_classes = ["Message_LazyProgressScope"]
+        exclude_classes = ["Message_LazyProgressScope", "Message_ProgressScope::NullString"]
+
+        include_header_pre="class Message_ProgressScope::NullString{};"
 
         [Modules.Message.Classes.Message_ProgressScope]
 
-            exclude_constructors = [1]
+            # exclude_constructors = [1]
 
     [Modules.RWGltf]
 
