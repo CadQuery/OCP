@@ -19,10 +19,10 @@ void register_occ_exception(py::handle scope,
 
 
 template <typename T, typename Ptr>
-inline void register_default_constructor(py::module m, const char* name){
+inline void register_default_constructor(py::object &klass){
 
     if constexpr (std::is_constructible<T>::value){
-        static_cast<py::class_<T ,Ptr>>(m.attr(name))
+        static_cast<py::class_<T ,Ptr>>(klass)
             .def(py::init([]() { return new T; }));
     }
 
