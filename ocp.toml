@@ -345,6 +345,7 @@ modules = [
 "UnitsMethods",
 "RWMesh",
 "BRepGraph",
+"BRepGraphInc",
 ]
 
 exclude = [
@@ -1392,6 +1393,7 @@ exclude_collection = [
 "ForwardRangeIterator_BRepGraph_RelatedIterator",
 "ForwardRangeIterator_BRepGraph_RootProductIterator",
 "ForwardRangeIterator_BRepGraph_SupplementIterator",
+"FlatDataMap_BRepGraph_NodeId_BRepGraphInc_Storage::CachedShape",
 ]
 
 collection_pattern = "NCollection"
@@ -1421,7 +1423,7 @@ class Adaptor3d_Surface;
 
 [Windows]
     modules = ["WNT"]
-    exclude_classes = ["Handle_*","Aspect_DisplayConnection"]
+    exclude_classes = ["Handle_*"]
     symbols = "symbols_mangled_win.dat"
 
 [FreeBSD]
@@ -1879,7 +1881,6 @@ struct NSOpenGLContext {};"""
         # exclude_methods = ["AIS_InteractiveContext::EntityOwners"]
         include_header_pre = """#include <Media_PlayerContext.hxx>
 #include <WNT_HIDSpaceMouse.hxx>"""
-        include_body_pre = "py::class_<AIS_Manipulator::OptionsForAttach>(m,\"AIS_Manipulator_OptionsForAttach\");"
         exclude_typedefs = ["AIS_DataMapOfShapeDrawer","AIS_DataMapOfIOStatus","AIS_DataMapOfILC","AIS_IndexedDataMapOfOwnerPrs"]
 
     [Modules.Font]
@@ -2662,3 +2663,9 @@ using rapidjson::BasicOStreamWrapper;"""
     [Modules.BRepGraph]
 
         exclude_classes = ["std::hash*", "BRepGraph_Data", "BRepGraph_IteratorDetail::*", "BRepGraph_RefsIterator::Detail::*", "BRepGraph_ReverseIterator::DefTraits*"]
+
+    [Modules.BRepGraphInc]
+
+        exclude_methods = ["BRepGraphInc_BitFlags::Blocks"]
+        exclude_classes = ["BRepGraphInc_Reconstruct::Cache"]
+
