@@ -97,6 +97,10 @@ jobs:
           cp *.pkl ${{ steps.conf.outputs.OUTPUT }}_pkl/
           cp *.dat ${{ steps.conf.outputs.OUTPUT }}_pkl/
 
+      - name: Copy conf to source
+        run: |
+          cp ocp.toml ${{ steps.conf.outputs.OUTPUT }}/
+
       - name: Upload Sources
         uses: actions/upload-artifact@v7
         with:
@@ -199,7 +203,7 @@ jobs:
       - name: Generate stubs
         run: |
           cd build
-          micromamba run -n bindgen python -m pybind11_stubgen -o . OCP
+          micromamba run -n bindgen python -m pybind11_stubgen -c "../../${OCP_src}/ocp.toml" -o . OCP
           cp -r "../../${OCP_src}" ../upload
           cp -r OCP-stubs ../upload/
 
