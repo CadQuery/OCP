@@ -158,6 +158,7 @@ jobs:
           export CONDA_DEVENV_ENV_MANAGER=mamba
           micromamba create -n bindgen
           micromamba run mamba-devenv -f environment.devenv.yml
+          micromamba run -n bindgen pip install -e pywrap/
 
       - name: Compile (Ubuntu)
         if: contains(inputs.runner_compile, 'ubuntu')
