@@ -1368,13 +1368,13 @@ exclude_collection = [
 "ForwardRangeIterator_TopExp_Explorer",
 "ForwardRangeIterator_TopoDS_Iterator",
 "IndexedMap_const Graphic3d_CStructure",
-"Array1_SelectMgr_BVHThreadPool::BVHThread",
-"DynamicArray_IntPatch_BVHTraversal::TrianglePair",
-"List_Poly_CoherentTriangulation::TwoIntegers",
+"Array1_SelectMgr_BVHThreadPool_BVHThread",
+"DynamicArray_IntPatch_BVHTraversal_TrianglePair",
+"List_Poly_CoherentTriangulation_TwoIntegers",
 "DataMap_TopoDS_Shape_TNaming_PtrRefShape",
 "IndexedMap_Graphic3d_CView",
 "IndexedDataMap_TCollection_AsciiString_Aspect_XRAction",
-"DynamicArray_BRepExtrema_ProximityDistTool::ProxPnt_Status",
+"DynamicArray_BRepExtrema_ProximityDistTool_ProxPnt_Status",
 "DataMap_unsigned  int_AIS_MouseGesture",
 "DataMap_unsigned  int_AIS_SelectionScheme",
 "DataMap_TopoDS_Shape_TNaming_PtrRefShape_TopTools_ShapeMapHasher",
@@ -1386,14 +1386,14 @@ exclude_collection = [
 "FlatMap_BRepGraph_UID",
 "ForwardRangeIterator_BRepGraph_CacheIterator",
 "ForwardRangeIterator_BRepGraph_ChildExplorer",
-"ForwardRangeIterator_BRepGraph_DefsIterator::DefsVertexOfEdge",
+"ForwardRangeIterator_BRepGraph_DefsIterator_DefsVertexOfEdge",
 "ForwardRangeIterator_BRepGraph_LayerIterator",
 "ForwardRangeIterator_BRepGraph_ParentExplorer",
-"ForwardRangeIterator_BRepGraph_RefsIterator::RefsVertexOfEdge",
+"ForwardRangeIterator_BRepGraph_RefsIterator_RefsVertexOfEdge",
 "ForwardRangeIterator_BRepGraph_RelatedIterator",
 "ForwardRangeIterator_BRepGraph_RootProductIterator",
 "ForwardRangeIterator_BRepGraph_SupplementIterator",
-"FlatDataMap_BRepGraph_NodeId_BRepGraphInc_Storage::CachedShape",
+"FlatDataMap_BRepGraph_NodeId_BRepGraphInc_Storage_CachedShape",
 ]
 
 collection_pattern = "NCollection"
@@ -1484,7 +1484,7 @@ said headers. Those docstrings are governed by a seperate license:
 
 [Attributes]
 
-    __version__ = "8.0.1.1"
+    __version__ = "8.0.1.2"
 
 [Modules]
 
