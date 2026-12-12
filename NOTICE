@@ -1,0 +1,4 @@
+The configuration and generated sources are under Apache 2.0. license and copyright by the contributors. 
+The bundled OCCT headers in the opencascade folder used for generation are copyright by OPEN CASCADE SAS and
+are redistributed under LGPL2.1 with a special exception. Doc strings used by OCP are extracted from the header 
+files and remain the intellectual property of OPEN CASCADE SAS.
