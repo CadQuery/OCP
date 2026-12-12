@@ -69,7 +69,7 @@ jobs:
       - name: Generate (Windows on Linux)
         if: inputs.platform == 'Windows'
         run: |
-          micromamba create --yes --platform win-64 --no-deps --prefix ./occt occt=8.0.0
+          micromamba create --yes --platform win-64 --no-deps --prefix ./occt occt=8.0.1
           micromamba run -n bindgen cmake -S . -B . -G Ninja \
             -DPython_ROOT_DIR=$CONDA_PREFIX \
             -DPython3_ROOT_DIR=$CONDA_PREFIX \
@@ -88,7 +88,7 @@ jobs:
             -DPython3_ROOT_DIR=$CONDA_PREFIX \
             -DPython_FIND_VIRTUALENV=ONLY \
             -DPython3_FIND_VIRTUALENV=ONLY
-          cmake --build .
+          cmake --build . -- -v
           ls -lRht
 
       - name: Copy pkl output
@@ -96,6 +96,10 @@ jobs:
           mkdir -p ${{ steps.conf.outputs.OUTPUT }}_pkl
           cp *.pkl ${{ steps.conf.outputs.OUTPUT }}_pkl/
           cp *.dat ${{ steps.conf.outputs.OUTPUT }}_pkl/
+
+      - name: Copy conf to source
+        run: |
+          cp ocp.toml ${{ steps.conf.outputs.OUTPUT }}/
 
       - name: Upload Sources
         uses: actions/upload-artifact@v7
@@ -117,7 +121,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        py_min: [10, 11, 12, 13]
+        py_min: [12, 13, 14] 
     
     env:
       OCP_src: OCP_src_${{ inputs.platform }}
@@ -154,13 +158,15 @@ jobs:
           export CONDA_DEVENV_ENV_MANAGER=mamba
           micromamba create -n bindgen
           micromamba run mamba-devenv -f environment.devenv.yml
+          micromamba run -n bindgen pip install -e pywrap/
 
       - name: Compile (Ubuntu)
         if: contains(inputs.runner_compile, 'ubuntu')
         run: |
           micromamba run -n bindgen cmake -B build -S "../${OCP_src}" -G Ninja \
             -DCMAKE_BUILD_TYPE=Release
-          micromamba run -n bindgen cmake --build build -j 2 -- -k 0
+          micromamba run -n bindgen cmake --build build -j 2 -- -v -k 0
+          micromamba run -n bindgen cmake --build build -j 2
           rm -rf build/CMakeFiles
 
       - name: Compile (Mac)
@@ -169,7 +175,8 @@ jobs:
           micromamba run -n bindgen cmake -B build -S "../${OCP_src}" -G Ninja \ 
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_OSX_SYSROOT=/opt/MacOSX10.15.sdk/
-          micromamba run -n bindgen cmake --build build -j 2 -- -k 0
+          micromamba run -n bindgen cmake --build build -j 2 -- -v -k 0
+          micromamba run -n bindgen cmake --build build -j 2
           rm -rf build/CMakeFiles
 
       - name: Compile (Windows)
@@ -183,6 +190,7 @@ jobs:
             -DPython3_ROOT_DIR=$env:CONDA_PREFIX `
             -DCMAKE_LINKER=lld-link.exe
           micromamba run -n bindgen cmake --build build -j 1 -- -v -k 0
+          micromamba run -n bindgen cmake --build build -j 1
           micromamba run -n bindgen cmake -E rm -rf build\CMakeFiles
         env:
           CXX: "cl.exe"
@@ -196,7 +204,7 @@ jobs:
       - name: Generate stubs
         run: |
           cd build
-          micromamba run -n bindgen python -m pybind11_stubgen -o . OCP
+          micromamba run -n bindgen python -m pybind11_stubgen -c "../../${OCP_src}/ocp.toml" -o . OCP
           cp -r "../../${OCP_src}" ../upload
           cp -r OCP-stubs ../upload/
 

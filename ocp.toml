@@ -344,6 +344,8 @@ modules = [
 "APIHeaderSection",
 "UnitsMethods",
 "RWMesh",
+"BRepGraph",
+"BRepGraphInc",
 ]
 
 exclude = [
@@ -1347,8 +1349,6 @@ exclude = [
 "IMeshData_Types.hxx"
 ]
 
-#           "BVH_Box.hxx","BVH_tools.hxx"
-
 exceptions = ["Standard_Failure"]
 
 exclude_collection = [
@@ -1377,7 +1377,23 @@ exclude_collection = [
 "DynamicArray_BRepExtrema_ProximityDistTool::ProxPnt_Status",
 "DataMap_unsigned  int_AIS_MouseGesture",
 "DataMap_unsigned  int_AIS_SelectionScheme",
-"DataMap_TopoDS_Shape_TNaming_PtrRefShape_TopTools_ShapeMapHasher"
+"DataMap_TopoDS_Shape_TNaming_PtrRefShape_TopTools_ShapeMapHasher",
+"LinearVector_GLuint64",
+# BRepGraph related
+"FlatDataMap_BRepGraph_ItemId_BRepGraph_ItemId",
+"FlatMap_BRepGraph_ItemUID",
+"FlatMap_BRepGraph_NodeId",
+"FlatMap_BRepGraph_UID",
+"ForwardRangeIterator_BRepGraph_CacheIterator",
+"ForwardRangeIterator_BRepGraph_ChildExplorer",
+"ForwardRangeIterator_BRepGraph_DefsIterator::DefsVertexOfEdge",
+"ForwardRangeIterator_BRepGraph_LayerIterator",
+"ForwardRangeIterator_BRepGraph_ParentExplorer",
+"ForwardRangeIterator_BRepGraph_RefsIterator::RefsVertexOfEdge",
+"ForwardRangeIterator_BRepGraph_RelatedIterator",
+"ForwardRangeIterator_BRepGraph_RootProductIterator",
+"ForwardRangeIterator_BRepGraph_SupplementIterator",
+"FlatDataMap_BRepGraph_NodeId_BRepGraphInc_Storage::CachedShape",
 ]
 
 collection_pattern = "NCollection"
@@ -1389,8 +1405,8 @@ class OpenGl_ShaderProgram;
 
 module_mapping = "lambda x: Path(x).splitpath()[-1].split('.')[0].split('_')[0]"
 
-byref_types = ["Standard_Real","Standard_Integer","Standard_Boolean","int","double","bool","float"]
-byref_types_smart_ptr = ["opencascade::handle", "handle", "Handle"]
+byref_types = ["Standard_Real", "Standard_Integer", "Standard_Boolean", "int", "double", "bool", "float", "uint32_t"]
+byref_types_smart_ptr = ["occ::handle", "opencascade::handle", "handle", "Handle"]
 
 parsing_header = '''#pragma clang diagnostic ignored "-Wmacro-redefined"
 class Adaptor2d_Curve2d;
@@ -1400,6 +1416,25 @@ class Adaptor3d_Surface;
 #undef Standard_NODISCARD
 #define Standard_NODISCARD
 '''
+
+legal = '''OCP sources were generated from Open CASCADE Technology {version} headers
+and are governed by their respecitve license but contain docstrings extracted from
+said headers. Those docstrings are governed by a seperate license:
+
+   Copyright (c) 2022 OPEN CASCADE SAS
+
+   This file is part of Open CASCADE Technology software library.
+
+   This library is free software; you can redistribute it and/or modify it under
+   the terms of the GNU Lesser General Public License version 2.1 as published
+   by the Free Software Foundation, with special exception defined in the file
+   OCCT_LGPL_EXCEPTION.txt. Consult the file LICENSE_LGPL_21.txt included in OCCT
+   distribution for complete text of the license and disclaimer of any warranty.
+
+   Alternatively, this file may be used under the terms of Open CASCADE
+   commercial license or contractual agreement.
+'''
+
 
 [Linux]
     modules = ["Xw"]
@@ -1473,7 +1508,7 @@ class Adaptor3d_Surface;
 #include <gp_XY.hxx>"""
         include_header_pre = """const size_t DefaultBlockSize = 24600;
 const size_t THE_DEFAULT_BLOCK_SIZE = DefaultBlockSize;"""
-        exclude_classes = ["NCollection","NCollection_ListNode"]
+        exclude_classes = ["NCollection","NCollection_ListNode", "NCollection_IncAllocator::IBlock"]
         exclude_class_template_methods = [".*::begin", ".*::end", ".*::cbegin", ".*::cend"]
 
         include_body_template_post="""
@@ -1562,7 +1597,7 @@ py::implicitly_convertible<std::string, TCollection_AsciiString>();"""
 
         [Modules.TCollection.Classes.TCollection_ExtendedString]
 
-            exclude_constructors = ["string_view"]
+            exclude_constructors = ["TCollection_ExtendedString(const std::u16string_view &)"]
 
         [[Modules.TCollection.Classes.TCollection_HAsciiString.additional_constructors]]
 
@@ -1808,6 +1843,7 @@ py::implicitly_convertible<std::string, TCollection_AsciiString>();"""
 
         include_header_pre = """struct __GLXFBConfigRec {};
 struct Aspect_XVisualInfo {};
+struct Aspect_XDisplay {};
 #include <WNT_HIDSpaceMouse.hxx>
 """
         exclude_methods = ["Aspect_NeutralWindow::NativeFBConfig","Aspect_Window::NativeFBConfig","Aspect_NeutralWindow::SetNativeHandles","Aspect_DisplayConnection::GetDisplay","Aspect_DisplayConnection::Init"]
@@ -1819,6 +1855,7 @@ struct Aspect_XVisualInfo {};
 
     [Modules.SelectMgr]
 
+        exclude_classes = ["SelectMgr_BVHThreadPool::Sentry"]
         exclude_typedefs = ["SelectMgr_IndexedMapOfOwner","SelectMgr_MapOfObjectSensitives","SelectMgr_FrustumCache","SelectMgr_IndexedMapOfHSensitive"]
 
     [Modules.OpenGl]
@@ -1862,9 +1899,7 @@ struct NSOpenGLContext {};"""
 
         # exclude_methods = ["AIS_InteractiveContext::EntityOwners"]
         include_header_pre = """#include <Media_PlayerContext.hxx>
-#include <WNT_HIDSpaceMouse.hxx>
-auto OptionsForAttach = [](){return AIS_Manipulator::OptionsForAttach();};"""
-        include_body_pre = "py::class_<AIS_Manipulator::OptionsForAttach>(m,\"AIS_Manipulator_OptionsForAttach\");"
+#include <WNT_HIDSpaceMouse.hxx>"""
         exclude_typedefs = ["AIS_DataMapOfShapeDrawer","AIS_DataMapOfIOStatus","AIS_DataMapOfILC","AIS_IndexedDataMapOfOwnerPrs"]
 
     [Modules.Font]
@@ -1891,6 +1926,7 @@ auto OptionsForAttach = [](){return AIS_Manipulator::OptionsForAttach();};"""
     [Modules.Graphic3d]
 
         include_header_pre = """#include <Media_PlayerContext.hxx>
+#include <Aspect_DisplayConnection.hxx>
 struct NSOpenGLContext {};"""
         exclude_typedefs = ["Graphic3d_IndexedMapOfView","Graphic3d_IndexedMapOfAddress","Graphic3d_MapOfStructure","Graphic3d_NMapOfTransient","Graphic3d_MapOfObject","Graphic3d_Vec4u","Graphic3d_Vec2u","Graphic3d_Vec3u","Graphic3d_Vec3d","Graphic3d_MapOfAspectsToAspects",
             "Graphic3d_BndBox4d","Graphic3d_BndBox3d","Graphic3d_BndBox4f", "Graphic3d_IndexedMapOfStructure", "Graphic3d_ArrayOfIndexedMapOfStructure"]
@@ -2058,6 +2094,13 @@ struct NSOpenGLContext {};"""
         exclude_methods = ["BRepBlend_AppSurface::TolReached"]
 
     [Modules.StdPersistent]
+
+        exclude_classes = [
+          "StdPersistent_TopLoc::Datum3D",
+          "StdPersistent_PPrsStd::AISPresentation_1",
+          "StdPersistent_PPrsStd::AISPresentation",
+          "StdPersistent_Naming::NamedShape"
+        ]
 
         include_header_pre = """using ItemLocation = StdPersistent_TopLoc::ItemLocation;
 using Datum3D = StdPersistent_TopLoc::Datum3D;"""
@@ -2282,11 +2325,13 @@ using std::char_traits;
 
     [Modules.Message]
 
-        exclude_classes = ["Message_LazyProgressScope"]
+        exclude_classes = ["Message_LazyProgressScope", "Message_ProgressScope::NullString"]
+
+        include_header_pre="class Message_ProgressScope::NullString{};"
 
         [Modules.Message.Classes.Message_ProgressScope]
 
-            exclude_constructors = [1]
+            # exclude_constructors = [1]
 
     [Modules.RWGltf]
 
@@ -2444,7 +2489,7 @@ using rapidjson::BasicOStreamWrapper;"""
 
     [Modules.BRepTopAdaptor]
 
-        exclude_classes = ["BRepTopAdaptor_FClass2d"]
+        exclude_methods = ["BRepTopAdaptor_FClass2d::Copy"]
 
         [Modules.BRepTopAdaptor.parsing_headers]
 
@@ -2633,3 +2678,13 @@ using rapidjson::BasicOStreamWrapper;"""
     [Modules.Bnd]
 
         exclude_typedefs = ["Bnd_B2d","Bnd_B2f","Bnd_B3d","Bnd_B3f"]
+
+    [Modules.BRepGraph]
+
+        exclude_classes = ["std::hash*", "BRepGraph_Data", "BRepGraph_IteratorDetail::*", "BRepGraph_RefsIterator::Detail::*", "BRepGraph_ReverseIterator::DefTraits*"]
+
+    [Modules.BRepGraphInc]
+
+        exclude_methods = ["BRepGraphInc_BitFlags::Blocks"]
+        exclude_classes = ["BRepGraphInc_Reconstruct::Cache"]
+
