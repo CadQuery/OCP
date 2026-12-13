@@ -1484,7 +1484,7 @@ said headers. Those docstrings are governed by a seperate license:
 
 [Attributes]
 
-    __version__ = "8.0.1.2"
+    __version__ = "8.0.2.0"
 
 [Modules]
 
