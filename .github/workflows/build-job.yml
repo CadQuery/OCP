@@ -82,7 +82,7 @@ jobs:
             -DOCCT_LIB_DIR=./occt/Library/bin/ \
             -DPLATFORM=Windows
           cmake --build . -- -v
-          ls 
+          ls -lRht
 
       - name: Generate (OSX on Linux)
         if: inputs.platform == 'OSX'
@@ -97,7 +97,7 @@ jobs:
             -DDLL_EXT=dylib \
             -DPLATFORM=OSX
           cmake --build . -- -v
-          ls -lRht-lRht
+          ls -lRht
 
       - name: Generate (Standard)
         if: inputs.platform == 'Linux'
