@@ -27,7 +27,7 @@ dependencies:
   {% else %}
   - cxx-compiler
   - tbb-devel # [win]
-  - fast_float=8.0.0 # [osx]
+  - fast_float=8.0.0
   - fmt
   - pytest
   - pip:
