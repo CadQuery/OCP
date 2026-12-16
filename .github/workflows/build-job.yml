@@ -42,10 +42,10 @@ jobs:
       - name: SDK install and symlink (Mac)
         if: inputs.platform == 'OSX'
         run: |
-          curl -L -O https://github.com/phracker/MacOSX-SDKs/releases/download/11.3/MacOSX11.3.sdk.tar.xz
+          curl -L -O https://github.com/joseluisq/macosx-sdks/releases/download/15.5/MacOSX15.5.sdk.tar.xz
           sudo mkdir -p /opt
-          sudo tar -xf MacOSX11.3.sdk.tar.xz -C /opt
-          sudo ln -s /opt/MacOSX11.3.sdk /opt/MacOSX.sdk
+          sudo tar -xf MacOSX15.5.sdk.tar.xz -C /opt
+          sudo ln -s /opt/MacOSX15.5.sdk /opt/MacOSX.sdk
           sudo mkdir -p /opt/usr/local/
           sudo ln -s /opt/MacOSX.sdk/usr/include /opt/usr/local/include
           sudo ln -s /opt/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers /usr/local/include/OpenGL
