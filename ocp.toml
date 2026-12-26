@@ -339,6 +339,20 @@ modules = [
 "IVtkTools",
 "IVtkVTK",
 "DE",
+"DESTEP",
+"StepTidy",
+"StepKinematics",
+"DEIGES",
+"DESTL",
+"DEVRML",
+"DEBRepCascade",
+"DEXCAFCascade",
+"DEBREP",
+"DEXCAF",
+"DEOBJ",
+"DEGLTF",
+"RWPly",
+"DEPLY",
 "IMeshTools",
 "IMeshData",
 "APIHeaderSection",
@@ -1484,7 +1498,7 @@ said headers. Those docstrings are governed by a seperate license:
 
 [Attributes]
 
-    __version__ = "8.0.2.0"
+    __version__ = "8.0.2.1"
 
 [Modules]
 
@@ -2687,4 +2701,96 @@ using rapidjson::BasicOStreamWrapper;"""
 
         exclude_methods = ["BRepGraphInc_BitFlags::Blocks"]
         exclude_classes = ["BRepGraphInc_Reconstruct::Cache"]
+
+    [Modules.DESTEP]
+
+        include_header_pre = """#include <TopoDS_Shape.hxx>
+        #include <TDocStd_Document.hxx>
+        #include <DE_ConfigurationContext.hxx>
+        #include <XSControl_WorkSession.hxx>
+        #include <NCollection_Buffer.hxx>"""
+
+    [Modules.DEIGES]
+
+        include_header_pre = """#include <TopoDS_Shape.hxx>
+        #include <TDocStd_Document.hxx>
+        #include <DE_ConfigurationContext.hxx>
+        #include <XSControl_WorkSession.hxx>
+        #include <NCollection_Buffer.hxx>"""
+
+    [Modules.DEOBJ]
+
+        include_header_pre = """#include <TopoDS_Shape.hxx>
+        #include <TDocStd_Document.hxx>
+        #include <DE_ConfigurationContext.hxx>
+        #include <XSControl_WorkSession.hxx>
+        #include <NCollection_Buffer.hxx>"""
+
+    [Modules.DEXCAF]
+
+        include_header_pre = """#include <TopoDS_Shape.hxx>
+        #include <TDocStd_Document.hxx>
+        #include <DE_ConfigurationContext.hxx>
+        #include <XSControl_WorkSession.hxx>
+        #include <NCollection_Buffer.hxx>"""
+
+    [Modules.DEBREP]
+
+        include_header_pre = """#include <TopoDS_Shape.hxx>
+        #include <TDocStd_Document.hxx>
+        #include <DE_ConfigurationContext.hxx>
+        #include <XSControl_WorkSession.hxx>
+        #include <NCollection_Buffer.hxx>"""
+
+    [Modules.DEGLTF]
+
+        include_header_pre = """#include <TopoDS_Shape.hxx>
+        #include <TDocStd_Document.hxx>
+        #include <DE_ConfigurationContext.hxx>
+        #include <XSControl_WorkSession.hxx>
+        #include <NCollection_Buffer.hxx>"""
+
+    [Modules.DESTL]
+
+        include_header_pre = """#include <TopoDS_Shape.hxx>
+        #include <TDocStd_Document.hxx>
+        #include <DE_ConfigurationContext.hxx>
+        #include <XSControl_WorkSession.hxx>
+        #include <NCollection_Buffer.hxx>"""
+
+    [Modules.DEVRML]
+
+        include_header_pre = """#include <TopoDS_Shape.hxx>
+        #include <TDocStd_Document.hxx>
+        #include <DE_ConfigurationContext.hxx>
+        #include <XSControl_WorkSession.hxx>
+        #include <NCollection_Buffer.hxx>"""
+
+    [Modules.DEBRepCascade]
+
+        include_header_pre = """#include <TopoDS_Shape.hxx>
+        #include <TDocStd_Document.hxx>
+        #include <DE_ConfigurationContext.hxx>
+        #include <XSControl_WorkSession.hxx>
+        #include <NCollection_Buffer.hxx>"""
+
+    [Modules.DEXCAFCascade]
+
+        include_header_pre = """#include <TopoDS_Shape.hxx>
+        #include <TDocStd_Document.hxx>
+        #include <DE_ConfigurationContext.hxx>
+        #include <XSControl_WorkSession.hxx>
+        #include <NCollection_Buffer.hxx>"""
+
+    [Modules.DEPLY]
+
+        include_header_pre = """#include <TopoDS_Shape.hxx>
+        #include <TDocStd_Document.hxx>
+        #include <DE_ConfigurationContext.hxx>
+        #include <XSControl_WorkSession.hxx>
+        #include <NCollection_Buffer.hxx>"""
+
+    [Modules.RWPly]
+
+        exclude_methods = ["RWPly_PlyWriterContext::Open"]
 
