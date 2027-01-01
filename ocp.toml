@@ -360,6 +360,8 @@ modules = [
 "RWMesh",
 "BRepGraph",
 "BRepGraphInc",
+"HelixBRep",
+"HelixGeom"
 ]
 
 exclude = [
