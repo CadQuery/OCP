@@ -356,3 +356,35 @@ def test_vismaterialpbr():
     assert (p.EmissiveFactor.r(), p.EmissiveFactor.g(), p.EmissiveFactor.b()) == approx(
         emissive
     )
+
+
+# %% missing attribute
+from OCP.TCollection import TCollection_ExtendedString
+from OCP.TDocStd import TDocStd_Document
+from OCP.TDataStd import TDataStd_Name
+
+
+def test_missing_attribute():
+
+    doc = TDocStd_Document(TCollection_ExtendedString("XCAF"))
+    label = doc.Main()
+
+    # attribute does not exist
+    assert not label.IsAttribute(TDataStd_Name.GetID_s())
+
+    # this should not segfault
+    label.FindAttribute(TDataStd_Name.GetID_s(), TDataStd_Name())
+
+
+def test_existing_attribute():
+
+    doc = TDocStd_Document(TCollection_ExtendedString("XCAF"))
+    label = doc.Main()
+    TDataStd_Name.Set_s(label, TCollection_ExtendedString("name"))
+
+    # attribute does exist
+    n = TDataStd_Name()
+    assert label.FindAttribute(TDataStd_Name.GetID_s(), n)
+
+    # check value
+    assert n.Get().ToExtString() == "name"

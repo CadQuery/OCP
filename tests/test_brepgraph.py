@@ -1,5 +1,10 @@
 from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
-from OCP.BRepGraph import BRepGraph, BRepGraph_FaceIterator, BRepGraph_UID, BRepGraph_NodeId
+from OCP.BRepGraph import (
+    BRepGraph,
+    BRepGraph_FaceIterator,
+    BRepGraph_UID,
+    BRepGraph_NodeId,
+)
 from OCP.TopAbs import TopAbs_ShapeEnum
 
 
@@ -12,7 +17,7 @@ def test_brepgraph():
     graph.Shapes().Add(box)
 
     # find the box node and reconstruct
-    box_node = graph.Shapes().FindNode(box) 
+    box_node = graph.Shapes().FindNode(box)
     box_rec = graph.Shapes().Reconstruct(box_node)
     box_shape = graph.Shapes().Shape(box_node)
 
@@ -29,7 +34,7 @@ def test_brepgraph():
     assert len(f_defs) == 6
 
     for f_def in f_defs:
-        uid = BRepGraph_UID(BRepGraph_NodeId.Kind_e.Face, f_def.UID) 
+        uid = BRepGraph_UID(BRepGraph_NodeId.Kind_e.Face, f_def.UID)
         f = graph.Shapes().Shape(graph.UIDs().NodeIdFrom(uid))
         assert f.ShapeType() == TopAbs_ShapeEnum.TopAbs_FACE
 
@@ -40,4 +45,3 @@ def test_brepgraph():
         f = graph.Shapes().Shape(graph.UIDs().NodeIdFrom(uid))
         assert f.ShapeType() == TopAbs_ShapeEnum.TopAbs_FACE
         it.Next()
-
