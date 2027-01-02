@@ -1371,7 +1371,7 @@ exceptions = ["Standard_Failure"]
 exclude_collection = [
 "Shared_Map_constStandard_Transient",
 "Shared_IndexedMap_SelectMgr_EntityOwner",
-"List_BRepCheck_Status",
+#"List_BRepCheck_Status",
 "HArray1_StepDimTol_GeometricToleranceModifier",
 "DataMap_TopoDS_Shape_RWMesh_NodeAttributes",
 "Map_Graphic3d_Structure",
