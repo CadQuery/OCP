@@ -350,6 +350,7 @@ modules = [
 "DEBREP",
 "DEXCAF",
 "DEOBJ",
+"RWObj",
 "DEGLTF",
 "RWPly",
 "DEPLY",
